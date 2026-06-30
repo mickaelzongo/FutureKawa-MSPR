@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'DM Sans', sans-serif;
+  }
+  body {
+    @apply bg-bg text-ink;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Sora', sans-serif;
+  }
+
+  /* Focus clavier visible sur tous les elements interactifs - accessibilite */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #2E7D32;
+    outline-offset: 2px;
+  }
+
+  /* Respecte la preference systeme de reduction de mouvement */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full px-3 py-2 border border-border rounded-lg text-sm bg-bg focus:bg-surface focus:outline-none focus:ring-2 focus:ring-coffee/20 transition-colors;
+  }
+}
